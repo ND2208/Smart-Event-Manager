@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHERIS // Future College Hackathons & Workshops</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Aetheris is the premium, futuristic event management portal for elite college hackathons, technical workshops, and developer meetups. Connect, build, and innovate.">
+    <meta name="keywords" content="hackathon, college workshop, developer meetup, tech event management, college hackathons, coding competition, futuristic event website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <nav class="navbar">
+  <div class="logo">MySite</div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+  </ul>
+</nav>
+    <!-- Dynamic Ambient Lighting Background -->
+    <div class="ambient-glow-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+    
+    <!-- Cybernetic Grid Overlay -->
+    <div class="cyber-grid"></div>
+    
+    <!-- Canvas for Floating Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar" id="main-navbar">
+        <div class="nav-container">
+            <a href="#" class="logo-group" id="nav-logo">
+                <div class="logo-symbol">
+                    <div class="logo-inner"></div>
+                </div>
+                <span class="logo-text">AETHERIS</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-links">
+                <a href="#events" class="nav-link">Events</a>
+                <a href="#features" class="nav-link">Platform</a>
+                <a href="#timeline" class="nav-link">Roadmap</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <a href="#register" class="btn btn-outline" id="nav-login-btn">Explore</a>
+                <a href="#register" class="btn btn-primary btn-glow" id="nav-cta-btn">
+                    <span>Portal Access</span>
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle menu" id="mobile-menu-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <!-- SVG wave lines behind contents -->
+        <div class="wave-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <use href="#gentle-wave" x="48" y="0" fill="rgba(45, 212, 191, 0.05)" />
+                    <use href="#gentle-wave" x="48" y="3" fill="rgba(14, 165, 233, 0.03)" />
+                    <use href="#gentle-wave" x="48" y="5" fill="rgba(34, 211, 238, 0.02)" />
+                    <use href="#gentle-wave" x="48" y="7" fill="rgba(8, 15, 37, 0.2)" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="hero-wrapper">
+            <!-- Center Hero Content -->
+            <div class="hero-content">
+                <div class="hero-tag-badge">
+                    <span class="badge-dot"></span>
+                    <span class="badge-text">SYSTEM ACTIVE // COGNITIVE HACKATHONS 2026</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="title-reveal">Smarter Events.</span>
+                    <span class="title-gradient title-reveal-delayed">Better Experiences.</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    A modern event management platform for hackathons, workshops, and student communities — designed to simplify registrations, coordination, and engagement through immersive technology.
+                </p>
+                
+                <div class="hero-ctas">
+                    <a href="#events" class="btn btn-primary btn-large btn-glow" id="hero-primary-cta">
+                        <span>Explore Events</span>
+                        <i data-lucide="compass"></i>
+                    </a>
+                    <a href="#register" class="btn btn-secondary btn-large" id="hero-secondary-cta">
+                        <span>Organizer Dashboard</span>
+                        <i data-lucide="layout-dashboard"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Glassmorphic Cards around Hero -->
+            <!-- Card 1: Countdown -->
+            <div class="floating-card countdown-card cursor-parallax" data-speed="1.5" id="hero-card-countdown">
+                <div class="card-glass-glow"></div>
+                <div class="card-header">
+                    <div class="card-tag">
+                        <i data-lucide="clock" class="text-coral"></i>
+                        <span>NEXT EVENT STARTS IN</span>
+                    </div>
+                    <div class="card-status-pulse"></div>
+                </div>
+                <div class="event-name">HACKGENESIS 2026</div>
+                <div class="countdown-timer" id="countdown">
+                    <div class="time-block">
+                        <span class="time-val" id="days">02</span>
+                        <span class="time-lbl">Days</span>
+                    </div>
+                    <span class="time-colon">:</span>
+                    <div class="time-block">
+                        <span class="time-val" id="hours">14</span>
+                        <span class="time-lbl">Hrs</span>
+                    </div>
+                    <span class="time-colon">:</span>
+                    <div class="time-block">
+                        <span class="time-val" id="minutes">38</span>
+                        <span class="time-lbl">Mins</span>
+                    </div>
+                    <span class="time-colon">:</span>
+                    <div class="time-block">
+                        <span class="time-val" id="seconds">45</span>
+                        <span class="time-lbl">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Stats -->
+            <div class="floating-card stats-card cursor-parallax" data-speed="-2" id="hero-card-stats">
+                <div class="card-glass-glow"></div>
+                <div class="card-stats-row">
+                    <div class="stat-item">
+                        <div class="stat-num-container">
+                            <span class="stat-number" id="hacker-count">1,420</span>
+                            <span class="pulse-ring"></span>
+                        </div>
+                        <span class="stat-label">Active Hackers</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">48+</span>
+                        <span class="stat-label">Institutes</span>
+                    </div>
+                </div>
+                <div class="card-footer-info">
+                    <i data-lucide="activity" class="text-aqua"></i>
+                    <span>Real-time global telemetry synced</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Prize Pool -->
+            <div class="floating-card prize-card cursor-parallax" data-speed="2.5" id="hero-card-prize">
+                <div class="card-glass-glow"></div>
+                <div class="prize-content">
+                    <div class="prize-icon-box">
+                        <i data-lucide="trophy"></i>
+                    </div>
+                    <div class="prize-details">
+                        <span class="prize-title">TOTAL PRIZE POOL</span>
+                        <span class="prize-amount">$15,000+</span>
+                    </div>
+                </div>
+                <div class="prize-perks">
+                    <span class="perk-badge"><i data-lucide="sparkles"></i> AI Track</span>
+                    <span class="perk-badge"><i data-lucide="layers"></i> Web3 Track</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Live Mentoring -->
+            <div class="floating-card mentor-card cursor-parallax" data-speed="-1" id="hero-card-mentor">
+                <div class="card-glass-glow"></div>
+                <div class="mentor-info">
+                    <div class="avatar-stack">
+                        <div class="avatar" style="background: linear-gradient(135deg, #2dd4bf, #0ea5e9)">A</div>
+                        <div class="avatar" style="background: linear-gradient(135deg, #0ea5e9, #a855f7)">M</div>
+                        <div class="avatar" style="background: linear-gradient(135deg, #f43f5e, #e11d48)">R</div>
+                        <div class="avatar-count">+24</div>
+                    </div>
+                    <div class="mentor-text">
+                        <span class="mentor-title">Mentors Online</span>
+                        <span class="mentor-status">Available for Live Feedback</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Glassmorphic Mini Tags -->
+            <div class="floating-tag tag-1 cursor-parallax" data-speed="1.2" id="hero-tag-ai">
+                <i data-lucide="sparkles" class="text-coral"></i>
+                <span>AI Powered</span>
+            </div>
+            <div class="floating-tag tag-2 cursor-parallax" data-speed="-1.5" id="hero-tag-reg">
+                <i data-lucide="user-check" class="text-aqua"></i>
+                <span>Smart Registration</span>
+            </div>
+            <div class="floating-tag tag-3 cursor-parallax" data-speed="2.0" id="hero-tag-analytics">
+                <i data-lucide="line-chart" class="text-blue"></i>
+                <span>Live Analytics</span>
+            </div>
+            <div class="floating-tag tag-4 cursor-parallax" data-speed="-0.8" id="hero-tag-volunteer">
+                <i data-lucide="users" class="text-coral"></i>
+                <span>Volunteer Coordination</span>
+            </div>
+            <div class="floating-tag tag-5 cursor-parallax" data-speed="1.8" id="hero-tag-automation">
+                <i data-lucide="cpu" class="text-aqua"></i>
+                <span>Event Automation</span>
+            </div>
+            <div class="floating-tag tag-6 cursor-parallax" data-speed="-1.2" id="hero-tag-updates">
+                <i data-lucide="refresh-cw" class="text-blue"></i>
+                <span>Real-Time Updates</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners / Trust Logos (Linear Aesthetic) -->
+    <section class="partners-section">
+        <div class="partners-container">
+            <span class="partners-title">TRUSTED BY TECH CLUBS & CO-SPONSORS AT</span>
+            <div class="partners-grid">
+                <div class="partner-logo"><i data-lucide="cpu"></i> <span>NEXUS LABS</span></div>
+                <div class="partner-logo"><i data-lucide="code-xml"></i> <span>DEV-COLLABORATIVE</span></div>
+                <div class="partner-logo"><i data-lucide="atom"></i> <span>QUANTUM LEAP</span></div>
+                <div class="partner-logo"><i data-lucide="terminal"></i> <span>SYNAPSE HUB</span></div>
+                <div class="partner-logo"><i data-lucide="database"></i> <span>CORE DATA</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section" id="stats">
+        <div class="stats-container">
+            <div class="stat-box">
+                <span class="stat-number-glow">500+</span>
+                <span class="stat-desc-label">Events Managed</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number-glow">10K+</span>
+                <span class="stat-desc-label">Registrations</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number-glow">200+</span>
+                <span class="stat-desc-label">Organizers</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number-glow">50+</span>
+                <span class="stat-desc-label">Campuses Connected</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Event Catalog -->
+    <section class="events-section" id="events">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">FEATURED EXPERIENCES</div>
+                <h2 class="section-title">Featured Experiences</h2>
+                <p class="section-subtitle">Browse and register for our upcoming hackathons, workshops, and campus tech summits.</p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="filter-wrapper">
+                <div class="filter-tabs" id="event-filters">
+                    <button class="filter-btn active" data-filter="all">All Experiences</button>
+                    <button class="filter-btn" data-filter="hackathons">Hackathons</button>
+                    <button class="filter-btn" data-filter="workshops">Workshops</button>
+                    <button class="filter-btn" data-filter="summits">Summits</button>
+                </div>
+            </div>
+
+            <!-- Events Grid -->
+            <div class="events-grid" id="events-container">
+                <!-- Event Card 1 -->
+                <div class="event-card glass-panel" data-category="hackathons" id="event-innovation-sprint">
+                    <div class="event-glow"></div>
+                    <div class="event-image-placeholder hg-bg">
+                        <div class="tech-grid-art"></div>
+                        <div class="event-type-badge">HACKATHON</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-meta">
+                            <span class="event-date"><i data-lucide="calendar"></i> June 12-13, 2026</span>
+                            <span class="event-mode"><i data-lucide="globe"></i> Hybrid</span>
+                        </div>
+                        <h3 class="event-card-title">24-Hour Innovation Sprint</h3>
+                        <p class="event-card-desc">Build impactful ideas with developers, designers, and creators.</p>
+                        <div class="event-footer">
+                            <div class="event-tags">
+                                <span class="tag">Design</span>
+                                <span class="tag">Code</span>
+                                <span class="tag">Pitch</span>
+                            </div>
+                            <a href="#register" class="btn-card-action" data-event="24-Hour Innovation Sprint">
+                                <span>Register</span>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="event-card glass-panel" data-category="workshops" id="event-ai-workshop">
+                    <div class="event-glow"></div>
+                    <div class="event-image-placeholder ns-bg">
+                        <div class="tech-grid-art"></div>
+                        <div class="event-type-badge">WORKSHOP</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-meta">
+                            <span class="event-date"><i data-lucide="calendar"></i> June 20, 2026</span>
+                            <span class="event-mode"><i data-lucide="map-pin"></i> Seminar Hall 4</span>
+                        </div>
+                        <h3 class="event-card-title">AI & Future Tech Workshop</h3>
+                        <p class="event-card-desc">Hands-on sessions with modern tools and emerging technologies.</p>
+                        <div class="event-footer">
+                            <div class="event-tags">
+                                <span class="tag">LLMs</span>
+                                <span class="tag">Prompt Eng</span>
+                            </div>
+                            <a href="#register" class="btn-card-action" data-event="AI & Future Tech Workshop">
+                                <span>Register</span>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div class="event-card glass-panel" data-category="summits" id="event-campus-summit">
+                    <div class="event-glow"></div>
+                    <div class="event-image-placeholder zkp-bg">
+                        <div class="tech-grid-art"></div>
+                        <div class="event-type-badge">SUMMIT</div>
+                    </div>
+                    <div class="event-card-content">
+                        <div class="event-meta">
+                            <span class="event-date"><i data-lucide="calendar"></i> July 18, 2026</span>
+                            <span class="event-mode"><i data-lucide="map-pin"></i> Central Arena</span>
+                        </div>
+                        <h3 class="event-card-title">Campus Tech Summit</h3>
+                        <p class="event-card-desc">Networking, competitions, and immersive student experiences.</p>
+                        <div class="event-footer">
+                            <div class="event-tags">
+                                <span class="tag">Keynotes</span>
+                                <span class="tag">Panel</span>
+                            </div>
+                            <a href="#register" class="btn-card-action" data-event="Campus Tech Summit">
+                                <span>Register</span>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Platform Features (Linear Aesthetic) -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">PLATFORM FEATURES</div>
+                <h2 class="section-title">Everything Needed To Run Modern Events</h2>
+                <p class="section-subtitle">Simplify organization, automate processes, and keep your community engaged with advanced tools.</p>
+            </div>
+
+            <!-- Bento Grid Layout -->
+            <div class="bento-grid">
+                <!-- Bento Box 1: Smart Registration -->
+                <div class="bento-card col-span-2 glass-panel" id="feature-teaming">
+                    <div class="bento-glow"></div>
+                    <div class="bento-body">
+                        <div class="feature-icon-group">
+                            <i data-lucide="user-check" class="text-coral"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Smart Registration</h3>
+                            <p>Set up customizable registration forms, manage ticket types, and configure automated verification checks instantly.</p>
+                        </div>
+                    </div>
+                    <div class="bento-visual team-visual">
+                        <!-- Custom CSS graphics for team connections representing registrations -->
+                        <div class="teaming-graph">
+                            <div class="node node-center">AI</div>
+                            <div class="node node-1">Form</div>
+                            <div class="node node-2">Ticket</div>
+                            <div class="node node-3">Verify</div>
+                            <svg class="node-lines" viewBox="0 0 200 200">
+                                <line x1="100" y1="100" x2="30" y2="40" stroke="rgba(45, 212, 191, 0.4)" stroke-dasharray="4,4" />
+                                <line x1="100" y1="100" x2="170" y2="40" stroke="rgba(14, 165, 233, 0.4)" stroke-dasharray="4,4" />
+                                <line x1="100" y1="100" x2="100" y2="170" stroke="rgba(34, 211, 238, 0.4)" stroke-dasharray="4,4" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Box 2: Volunteer Management -->
+                <div class="bento-card glass-panel" id="feature-mentors">
+                    <div class="bento-glow"></div>
+                    <div class="bento-body">
+                        <div class="feature-icon-group">
+                            <i data-lucide="users" class="text-aqua"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Volunteer Management</h3>
+                            <p>Coordinate and assign tasks to volunteers, share real-time schedules, and monitor shifts dynamically.</p>
+                        </div>
+                    </div>
+                    <div class="bento-visual mentoring-visual">
+                        <div class="mentor-ping">
+                            <div class="ping-circle"></div>
+                            <div class="ping-dot"></div>
+                            <span class="ping-label">12 Volunteers Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Box 3: Live Analytics -->
+                <div class="bento-card glass-panel" id="feature-deploy">
+                    <div class="bento-glow"></div>
+                    <div class="bento-body">
+                        <div class="feature-icon-group">
+                            <i data-lucide="line-chart" class="text-blue"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Live Analytics</h3>
+                            <p>Monitor ticket sales, track registration numbers, and analyze attendee check-ins as they happen.</p>
+                        </div>
+                    </div>
+                    <div class="bento-visual sandbox-visual">
+                        <div class="code-editor-mock">
+                            <div class="editor-header">
+                                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                                <span class="file-tab">analytics.sql</span>
+                            </div>
+                            <div class="editor-code">
+                                <code><span class="keyword">SELECT</span> <span class="variable">COUNT</span>(*) <span class="keyword">FROM</span> <span class="function">registrations</span></code>
+                                <code><span class="keyword">WHERE</span> <span class="property">event_id</span> = <span class="string">'sprint-2026'</span></code>
+                                <code>  <span class="keyword">AND</span> <span class="property">status</span> = <span class="string">'verified'</span>;</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Box 4: Digital Certification -->
+                <div class="bento-card col-span-2 glass-panel" id="feature-grading">
+                    <div class="bento-glow"></div>
+                    <div class="bento-body">
+                        <div class="feature-icon-group">
+                            <i data-lucide="award" class="text-coral"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Digital Certification</h3>
+                            <p>Generate and issue secure, cryptographically verified digital certificates to all attendees and volunteers automatically.</p>
+                        </div>
+                    </div>
+                    <div class="bento-visual grading-visual">
+                        <div class="grading-chart">
+                            <div class="chart-bar-item">
+                                <span class="chart-label">Issued</span>
+                                <div class="chart-progress"><div class="chart-fill fill-1" style="width: 92%"></div></div>
+                                <span class="chart-val">92%</span>
+                            </div>
+                            <div class="chart-bar-item">
+                                <span class="chart-label">Claimed</span>
+                                <div class="chart-progress"><div class="chart-fill fill-2" style="width: 78%"></div></div>
+                                <span class="chart-val">78%</span>
+                            </div>
+                            <div class="chart-bar-item">
+                                <span class="chart-label">Verified</span>
+                                <div class="chart-progress"><div class="chart-fill fill-3" style="width: 100%"></div></div>
+                                <span class="chart-val">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview Section -->
+    <section class="dashboard-preview-section" id="dashboard">
+        <div class="section-container">
+            <div class="dashboard-grid">
+                <div class="dashboard-text-content">
+                    <div class="section-badge">ORGANIZER CONSOLE</div>
+                    <h2 class="section-title">Built For Modern Organizers</h2>
+                    <p class="section-subtitle">Manage registrations, monitor engagement, coordinate volunteers, and analyze event performance through one intelligent dashboard.</p>
+                    
+                    <ul class="dashboard-feature-list">
+                        <li>
+                            <i data-lucide="check-circle" class="text-coral"></i>
+                            <div>
+                                <h4>Real-Time Telemetry</h4>
+                                <p>Monitor registrations and check-ins live with visual indicators.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle" class="text-coral"></i>
+                            <div>
+                                <h4>Automated Communications</h4>
+                                <p>Schedule text updates and email sequences automatically.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle" class="text-coral"></i>
+                            <div>
+                                <h4>Volunteer Hub</h4>
+                                <p>Delegate roles and tracks directly to active coordinators.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="dashboard-mockup-wrapper">
+                    <!-- Premium Glassmorphic Dashboard Console Mockup -->
+                    <div class="dashboard-console glass-panel">
+                        <div class="console-header">
+                            <div class="console-dots">
+                                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            </div>
+                            <div class="console-title">aetheris-admin-v2.0</div>
+                            <div class="console-badge-live">LIVE DATA</div>
+                        </div>
+                        
+                        <div class="console-body">
+                            <!-- Metrics Cards -->
+                            <div class="console-metrics">
+                                <div class="metric-card glass-panel">
+                                    <span class="metric-lbl">Total Events</span>
+                                    <span class="metric-val text-coral">512</span>
+                                </div>
+                                <div class="metric-card glass-panel">
+                                    <span class="metric-lbl">Attendees</span>
+                                    <span class="metric-val text-blue">10.4K</span>
+                                </div>
+                                <div class="metric-card glass-panel">
+                                    <span class="metric-lbl">Campuses</span>
+                                    <span class="metric-val text-aqua">54</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Chart Area -->
+                            <div class="console-chart-container glass-panel">
+                                <div class="chart-header">
+                                    <span>Registration Streams</span>
+                                    <span class="chart-legend"><i class="legend-dot"></i> Real-time updates</span>
+                                </div>
+                                <div class="chart-bars-mock">
+                                    <div class="bar" style="height: 35%;"></div>
+                                    <div class="bar" style="height: 55%;"></div>
+                                    <div class="bar" style="height: 40%;"></div>
+                                    <div class="bar" style="height: 75%;"></div>
+                                    <div class="bar" style="height: 90%;"></div>
+                                    <div class="bar" style="height: 60%;"></div>
+                                    <div class="bar" style="height: 85%;"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Activity Log Feed -->
+                            <div class="console-feed glass-panel">
+                                <div class="feed-item">
+                                    <i data-lucide="user-plus" class="text-coral"></i>
+                                    <span>Registration initialized: Satoshi N. (Innovation Sprint)</span>
+                                </div>
+                                <div class="feed-item">
+                                    <i data-lucide="shield-check" class="text-blue"></i>
+                                    <span>Digital certificate batch issued: Campus Tech Summit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline / Roadmap Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">TIMELINE SCHEDULE</div>
+                <h2 class="section-title">Chronological Milestones</h2>
+                <p class="section-subtitle">Follow the linear progression of events, from team registrations to final pitches and award announcements.</p>
+            </div>
+
+            <!-- Interactive Timeline Line -->
+            <div class="timeline-wrapper">
+                <div class="timeline-line">
+                    <div class="timeline-progress" id="timeline-progress-bar"></div>
+                </div>
+
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item reveal-on-scroll" id="step-registration">
+                    <div class="timeline-dot">
+                        <div class="dot-inner"></div>
+                    </div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-meta text-coral">PHASE 01 // MAY 25 - JUNE 10</div>
+                        <h3 class="timeline-title">Ecosystem Portal Onboarding</h3>
+                        <p class="timeline-desc">Hackers open registration, build portfolios, and connect with potential collaborators via the Cognitive Team Matching engine.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item reveal-on-scroll" id="step-kickoff">
+                    <div class="timeline-dot">
+                        <div class="dot-inner"></div>
+                    </div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-meta text-aqua">PHASE 02 // JUNE 12 @ 10:00 AM</div>
+                        <h3 class="timeline-title">HackGenesis Opening Ceremonies</h3>
+                        <p class="timeline-desc">Prompt reveals, platform credentials deployment, and official sponsor challenge releases. Building commences globally.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item reveal-on-scroll" id="step-checkpoints">
+                    <div class="timeline-dot">
+                        <div class="dot-inner"></div>
+                    </div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-meta text-blue">PHASE 03 // JUNE 13 (ALL DAY)</div>
+                        <h3 class="timeline-title">Mentorship Pings & Checkpoints</h3>
+                        <p class="timeline-desc">Mandatory codebase sanity reviews. Technical mentors conduct rapid-fire consultations to unblock deployment issues.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item reveal-on-scroll" id="step-judging">
+                    <div class="timeline-dot">
+                        <div class="dot-inner"></div>
+                    </div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-meta text-coral">PHASE 04 // JUNE 14 @ 05:00 PM</div>
+                        <h3 class="timeline-title">Submission & Demo Pitches</h3>
+                        <p class="timeline-desc">Repositories lock automatically. Teams submit a 2-minute project pitch video alongside the production deployment URI.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Registration Section (Portal Interface) -->
+    <section class="cta-section" id="register">
+        <div class="section-container">
+            <div class="cta-wrapper glass-panel">
+                <div class="cta-grid-bg"></div>
+                <div class="cta-glow"></div>
+                
+                <div class="cta-content">
+                    <h2 class="cta-title">Create Events That People Remember</h2>
+                    <p class="cta-subtitle">Transform ordinary campus events into immersive experiences with modern event technology.</p>
+                    
+                    <ul class="cta-bullets">
+                        <li><i data-lucide="check-circle" class="text-coral"></i> <span>Access to Slack & Discord communities</span></li>
+                        <li><i data-lucide="check-circle" class="text-coral"></i> <span>Automated matching with partner groups</span></li>
+                        <li><i data-lucide="check-circle" class="text-coral"></i> <span>Eligibility for cloud credits and API keys</span></li>
+                    </ul>
+                </div>
+                
+                <!-- Registration Form Portal -->
+                <div class="cta-form-container">
+                    <form class="portal-form" id="registration-form">
+                        <div class="form-title-row">
+                            <i data-lucide="shield-check" class="text-coral"></i>
+                            <span>AETHERIS INTEGRITY CHECK</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="reg-name">Full Identity</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="user" class="input-icon"></i>
+                                <input type="text" id="reg-name" required placeholder="Satoshi Nakamoto">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-email">Network Address (Email)</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="mail" class="input-icon"></i>
+                                <input type="email" id="reg-email" required placeholder="satoshi@domain.com">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-event">Primary Focus Event</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="terminal" class="input-icon"></i>
+                                <select id="reg-event" required>
+                                    <option value="" disabled selected>Select event focus...</option>
+                                    <option value="sprint">24-Hour Innovation Sprint (Hackathon)</option>
+                                    <option value="ai-workshop">AI & Future Tech Workshop (Workshop)</option>
+                                    <option value="summit">Campus Tech Summit (Summit)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full btn-glow" id="form-submit-btn">
+                            <span>Get Started</span>
+                            <i data-lucide="fingerprint"></i>
+                        </button>
+                    </form>
+                    
+                    <!-- Submission success overlay -->
+                    <div class="form-success-overlay" id="form-success">
+                        <div class="success-icon-box">
+                            <i data-lucide="check"></i>
+                        </div>
+                        <h3>INITIALIZED</h3>
+                        <p>Credentials loaded. Welcome to the future of event management.</p>
+                        <button class="btn btn-outline btn-small" id="form-reset-btn">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer" id="about">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo-group">
+                        <div class="logo-symbol">
+                            <div class="logo-inner"></div>
+                        </div>
+                        <span class="logo-text">AETHERIS</span>
+                    </a>
+                    <p class="footer-desc">Building the infrastructure for collegiate technical collaborations. Connecting tomorrow's engineers, designers, and innovators today.</p>
+                </div>
+                
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h4>Ecosystem</h4>
+                        <a href="#events">Hackathons</a>
+                        <a href="#events">Workshops</a>
+                        <a href="#events">Meetups</a>
+                        <a href="#features">Platform API</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <a href="#">Security Integrity</a>
+                        <a href="#">Hacker Guidelines</a>
+                        <a href="#">Brand Assets</a>
+                        <a href="#">Open Source</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Developers</h4>
+                        <a href="#">GitHub Portal</a>
+                        <a href="#">SDK Reference</a>
+                        <a href="#">Core Schema</a>
+                        <a href="#">Status Monitor</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 AETHERIS CORE. All credentials reserved. Designed for cognitive development.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="GitHub"><i data-lucide="github"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="Discord"><i data-lucide="slack"></i></a>
+                    <a href="#" aria-label="Mail"><i data-lucide="mail"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
